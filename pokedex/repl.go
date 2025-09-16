@@ -5,9 +5,22 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"toothless/boot.dev/pokedexcli/internal/pokeapi"
 )
 
-func startRepl() {
+type config struct {
+	pokeapiClient pokeapi.Client
+	nextURL       *string
+	prevURL       *string
+}
+
+type cliCommand struct {
+	name        string
+	description string
+	callback    func(*config) error
+}
+
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
@@ -20,7 +33,7 @@ func startRepl() {
 
 		command, valid := getCommands()[input[0]]
 		if valid {
-			command.callback(&command.config)
+			command.callback(cfg)
 		} else {
 			fmt.Println("Unknown command")
 		}
@@ -37,44 +50,27 @@ func cleanInput(text string) []string {
 	return cleanText
 }
 
-type cliCommand struct {
-	name        string
-	description string
-	config      Config
-	callback    func(*Config) error
-}
-
-type Config struct {
-	baseUrl string
-	nextUrl string
-	prevUrl string
-}
-
 func getCommands() map[string]cliCommand {
 	return map[string]cliCommand{
 		"exit": {
 			name:        "exit",
 			description: "Exit the Pokedex",
 			callback:    commandExit,
-			config:      exit_config,
 		},
 		"help": {
 			name:        "help",
 			description: "Displays a help message",
 			callback:    commandHelp,
-			config:      help_config,
 		},
 		"map": {
 			name:        "map",
 			description: "Lists next 20 locations from pokeapi",
-			callback:    commandMap,
-			config:      map_config,
+			callback:    commandMapf,
 		},
 		"mapb": {
 			name:        "mapb",
 			description: "Lists previous 20 locations from pokeapi",
 			callback:    commandMapb,
-			config:      map_config,
 		},
 	}
 }

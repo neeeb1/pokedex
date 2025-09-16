@@ -4,13 +4,7 @@ import (
 	"fmt"
 )
 
-var help_config = Config{
-	baseUrl: "https://pokeapi.co/api/v2/location-area/",
-	nextUrl: "https://pokeapi.co/api/v2/location-area/",
-	prevUrl: "https://pokeapi.co/api/v2/location-area/",
-}
-
-func commandHelp(config *Config) error {
+func commandHelp(config *config) error {
 	var err error
 
 	fmt.Println("Welcome to the Pokedex!")
