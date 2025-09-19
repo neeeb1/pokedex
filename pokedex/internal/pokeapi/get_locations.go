@@ -22,7 +22,9 @@ func (c *Client) ListLocations(pageUrl *string) (JsonLocation, error) {
 
 	url := baseUrl + "/location-area"
 	if pageUrl != nil {
-		url = *pageUrl
+		if *pageUrl != "" {
+			url = *pageUrl
+		}
 	}
 	fmt.Println(url)
 

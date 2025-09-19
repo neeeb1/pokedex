@@ -11,6 +11,7 @@ func commandMapf(cfg *config) error {
 
 	locations, err := c.ListLocations(cfg.nextURL)
 	cfg.nextURL = &locations.Next
+	cfg.prevURL = &locations.Previous
 
 	for _, location := range locations.Results {
 		fmt.Println(location.Name)
@@ -24,7 +25,8 @@ func commandMapb(cfg *config) error {
 	c := cfg.pokeapiClient
 
 	locations, err := c.ListLocations(cfg.prevURL)
-	cfg.nextURL = &locations.Previous
+	cfg.nextURL = &locations.Next
+	cfg.prevURL = &locations.Previous
 
 	for _, location := range locations.Results {
 		fmt.Println(location.Name)
