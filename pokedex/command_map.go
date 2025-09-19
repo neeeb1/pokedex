@@ -5,8 +5,8 @@ import (
 	"toothless/boot.dev/pokedexcli/internal/pokeapi"
 )
 
-func commandMapf(cfg *config) error {
-	var locations pokeapi.JsonLocation
+func commandMapf(cfg *config, param *string) error {
+	var locations pokeapi.LocationJson
 	c := cfg.pokeapiClient
 
 	locations, err := c.ListLocations(cfg.nextURL)
@@ -20,8 +20,8 @@ func commandMapf(cfg *config) error {
 	return err
 }
 
-func commandMapb(cfg *config) error {
-	var locations pokeapi.JsonLocation
+func commandMapb(cfg *config, param *string) error {
+	var locations pokeapi.LocationJson
 	c := cfg.pokeapiClient
 
 	locations, err := c.ListLocations(cfg.prevURL)

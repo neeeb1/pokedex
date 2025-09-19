@@ -7,7 +7,7 @@ import (
 	"net/http"
 )
 
-type JsonLocation struct {
+type LocationJson struct {
 	Count    int    `json:"count"`
 	Next     string `json:"next"`
 	Previous string `json:"previous"`
@@ -17,8 +17,8 @@ type JsonLocation struct {
 	} `json:"results"`
 }
 
-func (c *Client) ListLocations(pageUrl *string) (JsonLocation, error) {
-	var locations JsonLocation
+func (c *Client) ListLocations(pageUrl *string) (LocationJson, error) {
+	var locations LocationJson
 
 	url := baseUrl + "/location-area"
 	if pageUrl != nil {
@@ -26,7 +26,6 @@ func (c *Client) ListLocations(pageUrl *string) (JsonLocation, error) {
 			url = *pageUrl
 		}
 	}
-	fmt.Println(url)
 
 	if val, ok := c.cache.Get(url); ok {
 		err := json.Unmarshal(val, &locations)

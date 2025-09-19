@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func commandHelp(config *config) error {
+func commandHelp(config *config, param *string) error {
 	var err error
 
 	fmt.Println("Welcome to the Pokedex!")
