@@ -24,6 +24,16 @@ func (c *Client) ListLocations(pageUrl *string) (JsonLocation, error) {
 	if pageUrl != nil {
 		url = *pageUrl
 	}
+	fmt.Println(url)
+
+	if val, ok := c.cache.Get(url); ok {
+		err := json.Unmarshal(val, &locations)
+		if err != nil {
+			return locations, err
+		}
+
+		return locations, nil
+	}
 
 	req, err := http.NewRequest(("GET"), url, nil)
 	if err != nil {
